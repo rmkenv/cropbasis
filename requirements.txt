@@ -1,18 +1,19 @@
 # CropBasis — Streamlit Cloud requirements
+# Python 3.11 required (see runtime.txt)
 streamlit>=1.35.0
 
-# Geospatial
-geopandas==0.14.4
-shapely==2.0.4
+# Geospatial — versions with py311 manylinux wheels (no source build needed)
+geopandas==1.0.1
+shapely==2.0.6
 pyproj==3.6.1
 fiona==1.9.6
 
 # Satellite / Planetary Computer
 pystac-client==0.8.3
 planetary-computer==1.0.0
-rasterio==1.3.10
+rasterio==1.3.11
 
-# CDL pixel alignment (30m → 10m nearest-neighbour resize)
+# CDL pixel alignment (30m CDL → 10m S2 nearest-neighbour resize)
 scipy==1.13.1
 
 # Futures data
@@ -28,5 +29,5 @@ statsmodels==0.14.2
 # Visualisation
 plotly==5.22.0
 
-# HTTP (CropScape WCS fallback for CDL)
+# HTTP (CropScape WCS CDL fallback)
 requests==2.32.3

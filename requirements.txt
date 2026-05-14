@@ -1,4 +1,5 @@
-# CropBasis v2 — Vercel Python serverless function dependencies
+# CropBasis — Streamlit Cloud requirements
+streamlit>=1.35.0
 
 # Geospatial
 geopandas==0.14.4
@@ -11,7 +12,7 @@ pystac-client==0.8.3
 planetary-computer==1.0.0
 rasterio==1.3.10
 
-# CDL mask pixel alignment (nearest-neighbour resize 30m CDL → 10m S2 grid)
+# CDL pixel alignment (30m → 10m nearest-neighbour resize)
 scipy==1.13.1
 
 # Futures data
@@ -24,8 +25,8 @@ numpy==1.26.4
 # Forecasting
 statsmodels==0.14.2
 
-# HTTP (CropScape WCS fallback)
-requests==2.32.3
+# Visualisation
+plotly==5.22.0
 
-# API runtime
-flask==3.0.3
+# HTTP (CropScape WCS fallback for CDL)
+requests==2.32.3

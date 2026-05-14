@@ -1,8 +1,10 @@
 # CropBasis — Streamlit Cloud requirements
-# Python 3.11 required (see runtime.txt)
+# Python 3.11 pinned via runtime.txt — all packages below have py311 manylinux wheels
+# Nothing here requires a source build or system-installed PROJ/GDAL
+
 streamlit>=1.35.0
 
-# Geospatial — versions with py311 manylinux wheels (no source build needed)
+# Geospatial — py311 manylinux wheels, no system PROJ needed
 geopandas==1.0.1
 shapely==2.0.6
 pyproj==3.6.1
@@ -13,7 +15,7 @@ pystac-client==0.8.3
 planetary-computer==1.0.0
 rasterio==1.3.11
 
-# CDL pixel alignment (30m CDL → 10m S2 nearest-neighbour resize)
+# CDL pixel alignment (nearest-neighbour resize 30m → 10m)
 scipy==1.13.1
 
 # Futures data

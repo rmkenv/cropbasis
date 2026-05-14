@@ -1,0 +1,67 @@
+name: CI
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main]
+
+jobs:
+  # ── TypeScript + lint ──────────────────────────────────────────────────────
+  frontend:
+    name: Frontend (Next.js)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: "npm"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Type check
+        run: npm run type-check
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Build
+        run: npm run build
+        env:
+          NEXT_PUBLIC_APP_ENV: ci
+
+  # ── Python API syntax + unit tests ────────────────────────────────────────
+  python-api:
+    name: Python API
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Syntax check all API modules
+        run: |
+          python -m py_compile api/analyze.py
+          python -m py_compile api/forecast.py
+          python -m py_compile api/kalshi.py
+          python -m py_compile api/data/crd.py
+          python -m py_compile api/data/ndvi.py
+          python -m py_compile api/data/futures.py
+          python -m py_compile api/data/kalshi.py
+          python -m py_compile api/data/forecast.py
+          python -m py_compile api/utils/scoring.py
+
+      - name: Run unit tests
+        run: python -m pytest tests/ -v --tb=short
+        env:
+          NASS_API_KEY:   ""
+          KALSHI_API_KEY: ""

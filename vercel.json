@@ -1,0 +1,22 @@
+{
+  "version": 2,
+  "framework": "nextjs",
+  "functions": {
+    "api/*.py": {
+      "runtime": "python3.12",
+      "maxDuration": 300
+    }
+  },
+  "rewrites": [
+    { "source": "/api/py/:path*", "destination": "/api/:path*.py" }
+  ],
+  "env": {
+    "NASS_API_KEY":    "@nass_api_key",
+    "KALSHI_API_KEY":  "@kalshi_api_key"
+  },
+  "build": {
+    "env": {
+      "NEXT_PUBLIC_APP_ENV": "production"
+    }
+  }
+}

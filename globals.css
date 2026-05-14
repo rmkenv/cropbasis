@@ -1,0 +1,40 @@
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=DM+Serif+Display&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --canvas:  #0d1117;
+  --surface: #161b22;
+  --border:  #30363d;
+  --muted:   #8b949e;
+  --text:    #c9d1d9;
+  --amber:   #f0b429;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  background-color: var(--canvas);
+  color: var(--text);
+  font-family: 'IBM Plex Mono', monospace;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Leaflet dark override */
+.leaflet-container { background: #0d1117 !important; }
+.leaflet-control-attribution { display: none; }
+.leaflet-popup-content-wrapper {
+  background: #161b22 !important;
+  color: #c9d1d9 !important;
+  border: 1px solid #30363d !important;
+  font-family: 'IBM Plex Mono', monospace !important;
+  font-size: 0.75rem !important;
+}
+.leaflet-popup-tip { background: #161b22 !important; }
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: #0d1117; }
+::-webkit-scrollbar-thumb { background: #30363d; border-radius: 3px; }
